@@ -11,3 +11,19 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f3f6f5
 @keyframes s{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .retry{margin-top:12px;background:#06766f;color:#fff;border:0;border-radius:9px;padding:11px 22px;font:600 15px system-ui,sans-serif;min-height:44px}
+/* App cài trên điện thoại (pwa.js): thẻ cài đặt và dải "Có bản mới" nằm trên khung trang hệ thống. */
+#lpInstall{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;max-width:440px;margin:0 auto;background:#fff;color:#17363e;border-radius:16px;padding:14px 16px 12px;box-shadow:0 10px 32px rgba(0,0,0,.3);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#lpInstall .lp-head{display:flex;gap:12px;align-items:center;padding-right:24px}
+#lpInstall .lp-head img{border-radius:10px;flex:none}
+#lpInstall .lp-head b{display:block;font-size:15px;line-height:1.3}
+#lpInstall .lp-tag{display:inline-block;margin-top:3px;background:#fdecd2;color:#8a4b00;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:1px 7px}
+#lpInstall p{margin:10px 0 0;color:#43606a}
+#lpInstall ol{margin:10px 0 0;padding-left:22px;color:#2c4a53}#lpInstall li{margin:3px 0}
+#lpInstall .lp-ic{display:inline-flex;vertical-align:-4px;color:#0a6cff}
+#lpInstall .lp-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#lpInstall .lp-row button{border-radius:10px;padding:10px 16px;font:600 14px system-ui,sans-serif;min-height:44px;cursor:pointer}
+#lpInstall .lp-go{background:#06766f;color:#fff;border:0}
+#lpInstall .lp-later{background:#fff;color:#43606a;border:1px solid #dce6e5}
+#lpInstall .lp-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;line-height:1;color:#7a9097;padding:6px;cursor:pointer}
+#lpUpdate{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;display:flex;gap:12px;align-items:center;background:#103b43;color:#e8f3f2;border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap}
+#lpUpdate button{background:#4db5ae;color:#06302f;border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;min-height:36px;cursor:pointer}

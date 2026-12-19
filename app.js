@@ -10,6 +10,14 @@
   var EXEC = window.LP_EXEC, BASE = location.origin + location.pathname;
   var APP_RE = /^https:\/\/script\.google\.com\/(?:a\/[^/]+\/)?macros\/s\/[^/?#]+\/(?:exec|dev)/;
   var frame = null, onPop = null;
+  // Ghi nhớ trên máy (app Logistics Portal): mã phiên người dùng (u…) chỉ lưu khi đã tích "Ghi nhớ trên máy này" lúc đăng nhập;
+  // mã link chỉ xem luôn lưu. Mở lại app không có ?v= thì dùng mã đã lưu; server vẫn tự hết hạn phiên (6 giờ không dùng, tối đa 12 giờ).
+  // Đăng xuất / gặp trang đăng nhập thì xóa. Khóa riêng cho bản chính / bản thử (lpv.prod.* / lpv.thu.*), không lẫn với app Inventory cùng tên miền.
+  var SK = 'lpv.' + (window.LP_ENV || 'prod') + '.';
+  function sget(k) { try { return localStorage.getItem(SK + k); } catch (e) { return null; } }
+  function sset(k, v) { try { if (v == null) localStorage.removeItem(SK + k); else localStorage.setItem(SK + k, v); } catch (e) {} }
+  function keep(v) { if (!v) return; v = String(v); if (!/^u/.test(v) || sget('rem') === '1') sset('sess', v); }
+  function forget(all) { sset('sess', null); if (all) sset('rem', null); }
 
   function params(search) {
     var o = {}, all = {};
@@ -57,6 +65,7 @@
     var html = String(j.html || ''), s = shim();
     html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + s; }) : s + html;
     if (j.title) document.title = j.title;
+    if (/^Đăng nhập/.test(j.title || '')) forget(false);   // hết phiên / đã đăng xuất: bỏ mã đã lưu
     onPop = null;
     var f = document.createElement('iframe');
     f.title = j.title || 'BDPOC'; f.setAttribute('allow', 'clipboard-write');
@@ -67,12 +76,20 @@
   }
   async function load(search) {
     status('Đang mở…');
-    var u = new URLSearchParams(search || location.search); u.set('raw', '1');
+    var u = new URLSearchParams(search || location.search);
+    if (u.has('logout')) forget(true);
+    else if (u.has('v')) keep(u.get('v'));
+    else if (!search && u.get('page') !== 'login' && sget('sess')) {
+      u.set('v', sget('sess'));
+      try { history.replaceState(history.state, '', BASE + '?' + u.toString() + location.hash); } catch (e) {}
+    }
+    u.set('raw', '1');
     try { show(await getJson(await fetch(EXEC + '?' + u.toString(), { credentials: 'omit' }))); }
     catch (e) { status(/Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'Không kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.' : e.message, true); }
   }
   async function post(form, rel) {
     var body = new URLSearchParams(new FormData(form)); body.set('raw', '1');
+    if (body.get('act') === 'login') { forget(false); sset('rem', body.get('remember') === '1' ? '1' : null); }
     new URLSearchParams(rel.replace(/^\?/, '')).forEach(function (v, k) { if (!body.has(k)) body.set(k, v); });
     status('Đang xử lý…');
     try { show(await getJson(await fetch(EXEC, { method: 'POST', body: body, credentials: 'omit' }))); }
@@ -83,6 +100,7 @@
   window.__lpLoc = function () { return params(); };
   window.__lpHist = function (q, h, push) {
     var url = BASE + qs(q) + (h ? '#' + h : '');
+    if (q && q.v) keep(q.v);
     if (push) history.pushState(q || {}, '', url); else history.replaceState(q || {}, '', url);
   };
   window.__lpOnPop = function (fn) { onPop = fn; };

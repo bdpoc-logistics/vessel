@@ -1,6 +1,6 @@
-// Logistics Portal (Vessel, bản thử) — service worker sinh bởi launcher/pwa-build.js. Bản 202612181559.
+// Logistics Portal (Vessel, bản thử) — service worker sinh bởi launcher/pwa-build.js. Bản 202612190942.
 // Chỉ lưu khung trang mở ứng dụng; KHÔNG lưu dữ liệu, KHÔNG chạm tới script.google.com.
-const CACHE = "lpv-thu-202612181559", PREFIX = "lpv-thu-";
+const CACHE = "lpv-thu-202612190942", PREFIX = "lpv-thu-";
 const SHELL = ["./","index.html","./app.js","./pwa.js","./launcher.css","icon-192.png","icon-512.png","apple-touch-icon.png","manifest.webmanifest"];
 const SKIP_THU = false;   // bản chính bỏ qua thư mục thu/ (bản thử có service worker riêng)
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

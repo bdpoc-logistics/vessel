@@ -17,3 +17,10 @@ Repo: `bdpoc-logistics/vessel`.
 
 - Bản chính: `https://bdpoc-logistics.github.io/vessel/?page=inbox` (hoặc `?page=kpi`).
 - Bản thử: thêm `thu/` vào trước `?page=`.
+
+## App cài trên điện thoại "Logistics Portal" (PWA, 18/12/2026)
+
+- `pwa.js`: đăng ký service worker, thẻ "Cài ứng dụng" (Android / iPhone), dải "Đã có bản mới".
+- `app.js`: ghi nhớ phiên trên máy khi người dùng tích "Ghi nhớ trên máy này" (khóa `lpv.prod.*` / `lpv.thu.*`).
+- `node launcher/pwa-build.js` sinh `manifest.webmanifest`, `sw.js`, `version.json`, biểu tượng cho bản chính và `thu/`, và chép `app.js`, `pwa.js`, `launcher.css` vào `thu/`. Không chép `pwa-build.js` lên GitHub.
+- Đưa bản thử: chỉ chép thư mục `thu/` lên repo (bản chính không đổi). Đưa bản chính: chép các file ở gốc (trừ `pwa-build.js`, `README.md` nếu không cần).
